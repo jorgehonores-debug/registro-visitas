@@ -12,8 +12,16 @@ iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
 </style>
 </head>
 <body>
-<!-- "credentialless" debe ir antes de "src": la app carga sin las cuentas de Google del navegador. -->
-<iframe credentialless title="Registro de visitas Recupac / Recupac visitor check-in"
-  src="https://script.google.com/macros/s/AKfycbySoNoOQp0nRpIIAMo-wNQ005FdHz3zUwr2zGZjlNNe4t19aULXcE_ysAFC8ORQs-cbKQ/exec"></iframe>
+<!-- La planta viaja en el QR (?p=cerrillos) y pasa tal cual a la app; sin parámetro entra San Bernardo.
+     "credentialless" va en la etiqueta, antes de "src": la app carga sin las cuentas de Google del navegador. -->
+<script>
+(function () {
+  var app = 'https://script.google.com/macros/s/AKfycbySoNoOQp0nRpIIAMo-wNQ005FdHz3zUwr2zGZjlNNe4t19aULXcE_ysAFC8ORQs-cbKQ/exec';
+  var p = new URLSearchParams(location.search).get('p');
+  document.write('<iframe credentialless title="Registro de visitas Recupac / Recupac visitor check-in" src="' +
+    app + (p ? '?p=' + encodeURIComponent(p) : '') + '"></iframe>');
+})();
+</script>
+<noscript>Activa JavaScript para registrarte. / Turn on JavaScript to check in.</noscript>
 </body>
 </html>
